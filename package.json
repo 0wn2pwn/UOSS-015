@@ -1,0 +1,38 @@
+{
+  "name": "monorepo-reference",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "repository": "https://github.com/enisjetishi0/monorepo-reference.git",
+  "author": "Eno <enis.jetishi@outlook.com>",
+  "license": "MIT",
+  "workspaces": {
+    "packages": [
+      "apps/*"
+    ],
+    "nohoist": [
+      "**/vite",
+      "**/vite/**",
+      "**/@vitejs/**",
+      "**/rollup",
+      "**/rollup/**"
+    ]
+  },
+  "scripts": {
+    "dev": "concurrently \"yarn workspace @apps/server start\" \"yarn workspace @apps/client dev\"",
+    "dev:client": "yarn workspace @apps/client dev",
+    "dev:server": "yarn workspace @apps/server start",
+    "build": "concurrently \"yarn workspace @apps/server build\" \"yarn workspace @apps/client build\"",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.14",
+    "prettier": "^3.4.2"
+  },
+  "dependencies": {
+    "concurrently": "^9.2.1",
+    "nest-cli": "^0.0.5"
+  }
+}
